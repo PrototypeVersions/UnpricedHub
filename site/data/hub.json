@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T13:30:24-05:00",
+ "updatedAt": "2026-11-30T22:05:19-05:00",
  "labs": [
   {
    "id": "stock-lab",
@@ -9,7 +9,7 @@
    "status": "active",
    "note": null,
    "receipts": {
-    "live": 18,
+    "live": 19,
     "late": 0,
     "invalid": 0,
     "conflict": 0,
@@ -273,6 +273,61 @@
   }
  ],
  "forecasts": [
+  {
+   "forecastId": "stock-lab/2026-11-30/stock-rank-5d-open-open",
+   "lab": "stock-lab",
+   "status": "live",
+   "problems": null,
+   "taskId": "stock-rank-5d-open-open",
+   "forecastType": "rank-score",
+   "decisionSession": "2026-11-30",
+   "entrySession": "2026-12-01",
+   "exitSession": "2026-12-08",
+   "issuedAt": "2026-11-30T19:20:48-05:00",
+   "receivedAt": "2026-11-30T22:05:18-05:00",
+   "entryOpen": "2026-12-01T09:30:00-05:00",
+   "sha256": "43ad13f2e9794496ad4025dbfe29dcb6dfbf438fbceae3cb2b6d875026360f2a",
+   "assets": 1000,
+   "labName": "Unpriced Stock Lab",
+   "leadMinutes": 684,
+   "kind": "rank",
+   "content": {
+    "model": "ens_all-c3743f03",
+    "role": "champion",
+    "count": 1000,
+    "top": [
+     "LNTH",
+     "VRNS",
+     "TXN",
+     "HNGE",
+     "CZR",
+     "PAG",
+     "WST",
+     "VRT",
+     "MEDP",
+     "PEN"
+    ],
+    "bottom": [
+     "RGTI",
+     "QBTS",
+     "RIOT",
+     "IONQ",
+     "HUT",
+     "WULF",
+     "ASTS",
+     "RKLB",
+     "OKLO",
+     "AAOI"
+    ]
+   },
+   "outcome": null,
+   "limitations": [
+    "Historical research uses free data that omits delisted companies (survivorship bias); live forecasts are unaffected.",
+    "Information cutoff is the moment the forecast was frozen: SEC filings read before then may be used."
+   ],
+   "grades": [],
+   "due": "2026-12-09"
+  },
   {
    "forecastId": "unpricedz/2026-11-27/risk-v1-drawdown-gt3pct-5s-open-close",
    "lab": "risk-lab",

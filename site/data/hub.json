@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T22:28:49-05:00",
+ "updatedAt": "2026-12-08T07:22:30-05:00",
  "labs": [
   {
    "id": "stock-lab",
@@ -13,9 +13,9 @@
     "late": 0,
     "invalid": 0,
     "conflict": 0,
-    "checked": 17
+    "checked": 18
    },
-   "nextResults": "2026-12-08",
+   "nextResults": "2026-12-09",
    "models": [
     {
      "task": "stock-rank-5d-open-open",
@@ -23,8 +23,8 @@
      "model": "ens_all-c3743f03",
      "role": "champion",
      "metric": "ic",
-     "days": 17,
-     "mean": 0.07626,
+     "days": 18,
+     "mean": 0.0761,
      "band": {
       "n": 4,
       "mean": [
@@ -53,8 +53,8 @@
      "model": "factor_ret_1w-5b09bb5d",
      "role": "baseline",
      "metric": "ic",
-     "days": 13,
-     "mean": 0.06174,
+     "days": 14,
+     "mean": 0.05984,
      "band": {
       "n": 3,
       "mean": [
@@ -80,8 +80,8 @@
      "model": "gbm_all-d90c9d52",
      "role": "challenger",
      "metric": "ic",
-     "days": 17,
-     "mean": 0.0973,
+     "days": 18,
+     "mean": 0.09761,
      "band": {
       "n": 4,
       "mean": [
@@ -131,8 +131,8 @@
      "model": "gbm_price-271869db",
      "role": "challenger",
      "metric": "ic",
-     "days": 17,
-     "mean": 0.09166,
+     "days": 18,
+     "mean": 0.09197,
      "band": {
       "n": 4,
       "mean": [
@@ -161,24 +161,27 @@
      "model": "llm_guidance-on-ens_all-c3743f03",
      "role": "challenger",
      "metric": "ic",
-     "days": 15,
-     "mean": 0.07316,
+     "days": 16,
+     "mean": 0.07321,
      "band": {
-      "n": 3,
+      "n": 4,
       "mean": [
        0.39621,
        0.30207,
-       0.16504
+       0.16504,
+       0.14228
       ],
       "lower": [
        -0.28439,
        -0.08656,
-       -0.25231
+       -0.25231,
+       -0.17316
       ],
       "upper": [
        1.07682,
        0.69069,
-       0.58239
+       0.58239,
+       0.45771
       ]
      }
     },
@@ -188,24 +191,27 @@
      "model": "rule_guidance-on-ens_all-c3743f03",
      "role": "challenger",
      "metric": "ic",
-     "days": 15,
-     "mean": 0.07107,
+     "days": 16,
+     "mean": 0.07121,
      "band": {
-      "n": 3,
+      "n": 4,
       "mean": [
        0.39658,
        0.30309,
-       0.16577
+       0.16577,
+       0.14268
       ],
       "lower": [
        -0.28402,
        -0.08483,
-       -0.25186
+       -0.25186,
+       -0.17311
       ],
       "upper": [
        1.07718,
        0.69101,
-       0.5834
+       0.5834,
+       0.45847
       ]
      }
     }
@@ -219,7 +225,7 @@
    "status": "active",
    "note": "Connected to the Hub at 10:41 am ET on Nov 5, 2026, after that day's open, so its first two forecasts arrived late.",
    "receipts": {
-    "live": 38,
+    "live": 40,
     "late": 4,
     "invalid": 0,
     "conflict": 0,
@@ -291,6 +297,181 @@
   }
  ],
  "forecasts": [
+  {
+   "forecastId": "unpricedz/2026-12-07/risk-v1-drawdown-gt3pct-5s-open-close",
+   "lab": "risk-lab",
+   "status": "live",
+   "problems": null,
+   "taskId": "risk-v1-drawdown-gt3pct-5s-open-close",
+   "forecastType": "event-probability",
+   "decisionSession": "2026-12-07",
+   "entrySession": "2026-12-08",
+   "exitSession": "2026-12-14",
+   "issuedAt": "2026-12-08T07:11:39.891643+00:00",
+   "receivedAt": "2026-12-08T07:21:50-05:00",
+   "entryOpen": "2026-12-08T09:30:00-05:00",
+   "sha256": "76891221b886d1b4f1bb259fcf817776868dd15a0076b69ecc0ab506f86fed44",
+   "assets": 10,
+   "labName": "Unpriced Risk Lab",
+   "leadMinutes": 128,
+   "kind": "fall",
+   "content": {
+    "assets": [
+     "SPY",
+     "XLB",
+     "XLE",
+     "XLF",
+     "XLI",
+     "XLK",
+     "XLP",
+     "XLU",
+     "XLV",
+     "XLY"
+    ],
+    "threshold": 0.03,
+    "models": [
+     {
+      "id": "base_rate",
+      "role": "baseline"
+     },
+     {
+      "id": "volatility_only",
+      "role": "baseline"
+     }
+    ],
+    "values": {
+     "base_rate": [
+      0.1433,
+      0.1978,
+      0.2861,
+      0.1657,
+      0.1585,
+      0.3214,
+      0.0654,
+      0.1681,
+      0.1096,
+      0.2757
+     ],
+     "volatility_only": [
+      0.2218,
+      0.2284,
+      0.2304,
+      0.1156,
+      0.2385,
+      0.5576,
+      0.0648,
+      0.1773,
+      0.1216,
+      0.2311
+     ]
+    }
+   },
+   "outcome": null,
+   "limitations": [
+    "Daily adjusted-price proxy, not intraday realized variance or intraday maximum drawdown.",
+    "Nine retrospectively selected legacy sector funds do not cover every modern sector.",
+    "Risk benchmarks only; no established forecasting edge or trading policy.",
+    "The five-observation holding window has four NYSE session-index intervals under this contract.",
+    "Issue time is when the lab froze the forecast. Hub independently determines whether receipt was timely."
+   ],
+   "grades": [],
+   "due": "2026-12-15"
+  },
+  {
+   "forecastId": "unpricedz/2026-12-07/risk-v1-variance-5s-open-close",
+   "lab": "risk-lab",
+   "status": "live",
+   "problems": null,
+   "taskId": "risk-v1-variance-5s-open-close",
+   "forecastType": "variance",
+   "decisionSession": "2026-12-07",
+   "entrySession": "2026-12-08",
+   "exitSession": "2026-12-14",
+   "issuedAt": "2026-12-08T07:11:39.891643+00:00",
+   "receivedAt": "2026-12-08T07:21:49-05:00",
+   "entryOpen": "2026-12-08T09:30:00-05:00",
+   "sha256": "753bfa3f39b96cb978ff34b1af94a7d2cc126dd99faadb12ee4ed1015a32cb53",
+   "assets": 10,
+   "labName": "Unpriced Risk Lab",
+   "leadMinutes": 128,
+   "kind": "swing",
+   "content": {
+    "assets": [
+     "SPY",
+     "XLB",
+     "XLE",
+     "XLF",
+     "XLI",
+     "XLK",
+     "XLP",
+     "XLU",
+     "XLV",
+     "XLY"
+    ],
+    "models": [
+     {
+      "id": "ewma",
+      "role": "baseline"
+     },
+     {
+      "id": "har_daily",
+      "role": "baseline"
+     },
+     {
+      "id": "garch11",
+      "role": "baseline"
+     }
+    ],
+    "values": {
+     "ewma": [
+      1.487,
+      1.37,
+      1.433,
+      1.121,
+      1.551,
+      2.953,
+      1.062,
+      0.831,
+      1.281,
+      1.588
+     ],
+     "har_daily": [
+      1.491,
+      1.387,
+      1.388,
+      1.007,
+      1.654,
+      3.149,
+      0.987,
+      0.902,
+      1.182,
+      1.645
+     ],
+     "garch11": [
+      1.319,
+      1.281,
+      1.427,
+      0.984,
+      1.419,
+      2.779,
+      1.027,
+      0.975,
+      1.222,
+      1.56
+     ]
+    }
+   },
+   "outcome": null,
+   "limitations": [
+    "Daily adjusted-price proxy, not intraday realized variance or intraday maximum drawdown.",
+    "Nine retrospectively selected legacy sector funds do not cover every modern sector.",
+    "Risk benchmarks only; no established forecasting edge or trading policy.",
+    "The five-observation holding window has four NYSE session-index intervals under this contract.",
+    "Issue time is when the lab froze the forecast. Hub independently determines whether receipt was timely."
+   ],
+   "grades": [],
+   "due": "2026-12-15"
+  },
   {
    "forecastId": "stock-lab/2026-12-07/stock-rank-5d-open-open",
    "lab": "stock-lab",
@@ -1614,13 +1795,100 @@
      "AEHR"
     ]
    },
-   "outcome": null,
+   "outcome": {
+    "top": [
+     0.00068,
+     0.00586,
+     0.00342,
+     0.00412,
+     0.00102,
+     0.00157,
+     0.04598,
+     -0.01973,
+     -0.02019,
+     -0.03645
+    ],
+    "bottom": [
+     0.06336,
+     0.02692,
+     0.23936,
+     0.24968,
+     -0.05032,
+     0.22807,
+     0.45287,
+     -0.11581,
+     0.01955,
+     0.07356
+    ],
+    "topAvg": -0.00137,
+    "bottomAvg": 0.11872,
+    "allAvg": 0.00803,
+    "topTenthAvg": 0.00599,
+    "bottomTenthAvg": 0.01533,
+    "tenth": 100,
+    "best": [
+     [
+      "SMMT",
+      0.67056
+     ],
+     [
+      "MOD",
+      0.45287
+     ],
+     [
+      "LSCC",
+      0.35834
+     ]
+    ]
+   },
    "limitations": [
     "Historical research uses free data that omits delisted companies (survivorship bias); live forecasts are unaffected.",
     "Information cutoff is the moment the forecast was frozen: SEC filings read before then may be used."
    ],
-   "grades": [],
-   "due": "2026-12-08"
+   "grades": [
+    {
+     "model": "ens_all-c3743f03",
+     "role": "champion",
+     "metric": "ic",
+     "value": 0.07333,
+     "n": 998
+    },
+    {
+     "model": "gbm_all-d90c9d52",
+     "role": "challenger",
+     "metric": "ic",
+     "value": 0.10291,
+     "n": 998
+    },
+    {
+     "model": "gbm_price-271869db",
+     "role": "challenger",
+     "metric": "ic",
+     "value": 0.09723,
+     "n": 998
+    },
+    {
+     "model": "factor_ret_1w-5b09bb5d",
+     "role": "baseline",
+     "metric": "ic",
+     "value": 0.03516,
+     "n": 998
+    },
+    {
+     "model": "llm_guidance-on-ens_all-c3743f03",
+     "role": "challenger",
+     "metric": "ic",
+     "value": 0.07399,
+     "n": 998
+    },
+    {
+     "model": "rule_guidance-on-ens_all-c3743f03",
+     "role": "challenger",
+     "metric": "ic",
+     "value": 0.07342,
+     "n": 998
+    }
+   ]
   },
   {
    "forecastId": "unpricedz/2026-11-25/risk-v1-drawdown-gt3pct-5s-open-close",

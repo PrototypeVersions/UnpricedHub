@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T18:37:23-05:00",
+ "updatedAt": "2026-12-10T21:01:57-05:00",
  "labs": [
   {
    "id": "stock-lab",
@@ -9,7 +9,7 @@
    "status": "active",
    "note": null,
    "receipts": {
-    "live": 26,
+    "live": 27,
     "late": 0,
     "invalid": 0,
     "conflict": 0,
@@ -300,6 +300,61 @@
   }
  ],
  "forecasts": [
+  {
+   "forecastId": "stock-lab/2026-12-10/stock-rank-5d-open-open",
+   "lab": "stock-lab",
+   "status": "live",
+   "problems": null,
+   "taskId": "stock-rank-5d-open-open",
+   "forecastType": "rank-score",
+   "decisionSession": "2026-12-10",
+   "entrySession": "2026-12-11",
+   "exitSession": "2026-12-18",
+   "issuedAt": "2026-12-10T19:12:11-05:00",
+   "receivedAt": "2026-12-10T21:01:56-05:00",
+   "entryOpen": "2026-12-11T09:30:00-05:00",
+   "sha256": "530169e25d4e39282bf5935a887763de98ca15c1b96f5f773442bd34e6ee1faa",
+   "assets": 1000,
+   "labName": "Unpriced Stock Lab",
+   "leadMinutes": 748,
+   "kind": "rank",
+   "content": {
+    "model": "ens_all-c3743f03",
+    "role": "champion",
+    "count": 1000,
+    "top": [
+     "ORCL",
+     "STX",
+     "SNX",
+     "MRVL",
+     "AMD",
+     "PENG",
+     "VICR",
+     "TXN",
+     "VRT",
+     "SNDK"
+    ],
+    "bottom": [
+     "CIFR",
+     "AVAV",
+     "MOD",
+     "WTRG",
+     "AWK",
+     "MKC",
+     "CHWY",
+     "CRCL",
+     "CHTR",
+     "COIN"
+    ]
+   },
+   "outcome": null,
+   "limitations": [
+    "Historical research uses free data that omits delisted companies (survivorship bias); live forecasts are unaffected.",
+    "Information cutoff is the moment the forecast was frozen: SEC filings read before then may be used."
+   ],
+   "grades": [],
+   "due": "2026-12-21"
+  },
   {
    "forecastId": "unpricedz/2026-12-09/risk-v1-drawdown-gt3pct-5s-open-close",
    "lab": "risk-lab",

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T18:58:17-05:00",
+ "updatedAt": "2026-12-11T20:55:36-05:00",
  "labs": [
   {
    "id": "stock-lab",
@@ -9,7 +9,7 @@
    "status": "active",
    "note": null,
    "receipts": {
-    "live": 27,
+    "live": 28,
     "late": 0,
     "invalid": 0,
     "conflict": 0,
@@ -309,6 +309,61 @@
   }
  ],
  "forecasts": [
+  {
+   "forecastId": "stock-lab/2026-12-11/stock-rank-5d-open-open",
+   "lab": "stock-lab",
+   "status": "live",
+   "problems": null,
+   "taskId": "stock-rank-5d-open-open",
+   "forecastType": "rank-score",
+   "decisionSession": "2026-12-11",
+   "entrySession": "2026-12-14",
+   "exitSession": "2026-12-21",
+   "issuedAt": "2026-12-11T19:12:15-05:00",
+   "receivedAt": "2026-12-11T20:55:35-05:00",
+   "entryOpen": "2026-12-14T09:30:00-05:00",
+   "sha256": "b2a18c697be57083cbbc0944494f7bd09f20a77cc843635108d6a7b03eb4ee37",
+   "assets": 1000,
+   "labName": "Unpriced Stock Lab",
+   "leadMinutes": 3634,
+   "kind": "rank",
+   "content": {
+    "model": "ens_all-c3743f03",
+    "role": "champion",
+    "count": 1000,
+    "top": [
+     "JBL",
+     "SNX",
+     "AMD",
+     "GEV",
+     "MANH",
+     "LNTH",
+     "STX",
+     "URI",
+     "MPC",
+     "MEDP"
+    ],
+    "bottom": [
+     "MOD",
+     "AVAV",
+     "KRMN",
+     "PL",
+     "COIN",
+     "FN",
+     "VKTX",
+     "SITM",
+     "RKLB",
+     "CHTR"
+    ]
+   },
+   "outcome": null,
+   "limitations": [
+    "Historical research uses free data that omits delisted companies (survivorship bias); live forecasts are unaffected.",
+    "Information cutoff is the moment the forecast was frozen: SEC filings read before then may be used."
+   ],
+   "grades": [],
+   "due": "2026-12-22"
+  },
   {
    "forecastId": "unpricedz/2026-12-10/risk-v1-drawdown-gt3pct-5s-open-close",
    "lab": "risk-lab",

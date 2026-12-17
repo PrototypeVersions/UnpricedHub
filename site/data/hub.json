@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T17:09:38-05:00",
+ "updatedAt": "2026-12-17T03:56:37-05:00",
  "labs": [
   {
    "id": "stock-lab",
@@ -9,7 +9,7 @@
    "status": "active",
    "note": null,
    "receipts": {
-    "live": 30,
+    "live": 31,
     "late": 0,
     "invalid": 0,
     "conflict": 0,
@@ -237,7 +237,7 @@
    "status": "active",
    "note": "Connected to the Hub at 10:41 am ET on Nov 5, 2026, after that day's open, so its first two forecasts arrived late.",
    "receipts": {
-    "live": 44,
+    "live": 46,
     "late": 8,
     "invalid": 0,
     "conflict": 0,
@@ -309,6 +309,236 @@
   }
  ],
  "forecasts": [
+  {
+   "forecastId": "unpricedz/2026-12-16/risk-v1-drawdown-gt3pct-5s-open-close",
+   "lab": "risk-lab",
+   "status": "live",
+   "problems": null,
+   "taskId": "risk-v1-drawdown-gt3pct-5s-open-close",
+   "forecastType": "event-probability",
+   "decisionSession": "2026-12-16",
+   "entrySession": "2026-12-17",
+   "exitSession": "2026-12-23",
+   "issuedAt": "2026-12-17T04:51:24.662450+00:00",
+   "receivedAt": "2026-12-17T03:56:37-05:00",
+   "entryOpen": "2026-12-17T09:30:00-05:00",
+   "sha256": "5b809f36e00f591d92a8c6cf0fee64e81141c0c00e26c1f3e0703a1a5c2baa28",
+   "assets": 10,
+   "labName": "Unpriced Risk Lab",
+   "leadMinutes": 333,
+   "kind": "fall",
+   "content": {
+    "assets": [
+     "SPY",
+     "XLB",
+     "XLE",
+     "XLF",
+     "XLI",
+     "XLK",
+     "XLP",
+     "XLU",
+     "XLV",
+     "XLY"
+    ],
+    "threshold": 0.03,
+    "models": [
+     {
+      "id": "base_rate",
+      "role": "baseline"
+     },
+     {
+      "id": "volatility_only",
+      "role": "baseline"
+     }
+    ],
+    "values": {
+     "base_rate": [
+      0.1433,
+      0.1978,
+      0.2861,
+      0.1657,
+      0.1585,
+      0.3214,
+      0.0654,
+      0.1681,
+      0.1096,
+      0.2757
+     ],
+     "volatility_only": [
+      0.2147,
+      0.2319,
+      0.2324,
+      0.1209,
+      0.2388,
+      0.5484,
+      0.0635,
+      0.1738,
+      0.1178,
+      0.2251
+     ]
+    }
+   },
+   "outcome": null,
+   "limitations": [
+    "Daily adjusted-price proxy, not intraday realized variance or intraday maximum drawdown.",
+    "Nine retrospectively selected legacy sector funds do not cover every modern sector.",
+    "Risk benchmarks only; no established forecasting edge or trading policy.",
+    "The five-observation holding window has four NYSE session-index intervals under this contract.",
+    "Issue time is when the lab froze the forecast. Hub independently determines whether receipt was timely."
+   ],
+   "grades": [],
+   "due": "2026-12-24"
+  },
+  {
+   "forecastId": "unpricedz/2026-12-16/risk-v1-variance-5s-open-close",
+   "lab": "risk-lab",
+   "status": "live",
+   "problems": null,
+   "taskId": "risk-v1-variance-5s-open-close",
+   "forecastType": "variance",
+   "decisionSession": "2026-12-16",
+   "entrySession": "2026-12-17",
+   "exitSession": "2026-12-23",
+   "issuedAt": "2026-12-17T04:51:24.662450+00:00",
+   "receivedAt": "2026-12-17T03:56:37-05:00",
+   "entryOpen": "2026-12-17T09:30:00-05:00",
+   "sha256": "ee85af63862a8763a630bd663d51f3fcbe137906dfb36a1a05c4306e90224653",
+   "assets": 10,
+   "labName": "Unpriced Risk Lab",
+   "leadMinutes": 333,
+   "kind": "swing",
+   "content": {
+    "assets": [
+     "SPY",
+     "XLB",
+     "XLE",
+     "XLF",
+     "XLI",
+     "XLK",
+     "XLP",
+     "XLU",
+     "XLV",
+     "XLY"
+    ],
+    "models": [
+     {
+      "id": "ewma",
+      "role": "baseline"
+     },
+     {
+      "id": "har_daily",
+      "role": "baseline"
+     },
+     {
+      "id": "garch11",
+      "role": "baseline"
+     }
+    ],
+    "values": {
+     "ewma": [
+      1.437,
+      1.563,
+      1.661,
+      1.193,
+      1.572,
+      2.695,
+      1.005,
+      1.022,
+      1.213,
+      1.431
+     ],
+     "har_daily": [
+      1.687,
+      1.484,
+      1.612,
+      1.229,
+      1.635,
+      2.976,
+      1.005,
+      1.015,
+      1.27,
+      1.577
+     ],
+     "garch11": [
+      1.29,
+      1.501,
+      1.628,
+      1.179,
+      1.428,
+      2.42,
+      0.983,
+      1.058,
+      1.171,
+      1.402
+     ]
+    }
+   },
+   "outcome": null,
+   "limitations": [
+    "Daily adjusted-price proxy, not intraday realized variance or intraday maximum drawdown.",
+    "Nine retrospectively selected legacy sector funds do not cover every modern sector.",
+    "Risk benchmarks only; no established forecasting edge or trading policy.",
+    "The five-observation holding window has four NYSE session-index intervals under this contract.",
+    "Issue time is when the lab froze the forecast. Hub independently determines whether receipt was timely."
+   ],
+   "grades": [],
+   "due": "2026-12-24"
+  },
+  {
+   "forecastId": "stock-lab/2026-12-16/stock-rank-5d-open-open",
+   "lab": "stock-lab",
+   "status": "live",
+   "problems": null,
+   "taskId": "stock-rank-5d-open-open",
+   "forecastType": "rank-score",
+   "decisionSession": "2026-12-16",
+   "entrySession": "2026-12-17",
+   "exitSession": "2026-12-24",
+   "issuedAt": "2026-12-16T19:21:01-05:00",
+   "receivedAt": "2026-12-17T03:56:36-05:00",
+   "entryOpen": "2026-12-17T09:30:00-05:00",
+   "sha256": "3fac72c30ba6b9a4a4378edcd3d07d4c14f93da3e3df7e4f4a893d52f4aa64e9",
+   "assets": 1000,
+   "labName": "Unpriced Stock Lab",
+   "leadMinutes": 333,
+   "kind": "rank",
+   "content": {
+    "model": "ens_quality-fecc5902",
+    "role": "champion",
+    "count": 1000,
+    "top": [
+     "CART",
+     "HNGE",
+     "DOCU",
+     "MANH",
+     "ADBE",
+     "HUBS",
+     "VRSN",
+     "CHYM",
+     "BOX",
+     "LULU"
+    ],
+    "bottom": [
+     "RGTI",
+     "AAOI",
+     "MLM",
+     "RKLB",
+     "KTOS",
+     "BA",
+     "PENG",
+     "RIVN",
+     "SMCI",
+     "GME"
+    ]
+   },
+   "outcome": null,
+   "limitations": [
+    "Historical research uses free data that omits delisted companies (survivorship bias); live forecasts are unaffected.",
+    "Information cutoff is the moment the forecast was frozen: SEC filings read before then may be used."
+   ],
+   "grades": [],
+   "due": "2026-12-25"
+  },
   {
    "forecastId": "stock-lab/2026-12-15/stock-rank-5d-open-open",
    "lab": "stock-lab",

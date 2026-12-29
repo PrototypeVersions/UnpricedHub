@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T18:45:45-05:00",
+ "updatedAt": "2026-12-29T05:06:17-05:00",
  "labs": [
   {
    "id": "stock-lab",
@@ -237,7 +237,7 @@
    "status": "active",
    "note": "Connected to the Hub at 10:41 am ET on Nov 5, 2026, after that day's open, so its first two forecasts arrived late.",
    "receipts": {
-    "live": 56,
+    "live": 58,
     "late": 8,
     "invalid": 0,
     "conflict": 0,
@@ -309,6 +309,181 @@
   }
  ],
  "forecasts": [
+  {
+   "forecastId": "unpricedz/2026-12-28/risk-v1-drawdown-gt3pct-5s-open-close",
+   "lab": "risk-lab",
+   "status": "live",
+   "problems": null,
+   "taskId": "risk-v1-drawdown-gt3pct-5s-open-close",
+   "forecastType": "event-probability",
+   "decisionSession": "2026-12-28",
+   "entrySession": "2026-12-29",
+   "exitSession": "2027-01-05",
+   "issuedAt": "2026-12-29T03:49:39.059878+00:00",
+   "receivedAt": "2026-12-29T05:06:17-05:00",
+   "entryOpen": "2026-12-29T09:30:00-05:00",
+   "sha256": "0c0d42d357cd4d3a70991360b61e8cfc4ea7584d87d86c1548023fccb315fc4e",
+   "assets": 10,
+   "labName": "Unpriced Risk Lab",
+   "leadMinutes": 263,
+   "kind": "fall",
+   "content": {
+    "assets": [
+     "SPY",
+     "XLB",
+     "XLE",
+     "XLF",
+     "XLI",
+     "XLK",
+     "XLP",
+     "XLU",
+     "XLV",
+     "XLY"
+    ],
+    "threshold": 0.03,
+    "models": [
+     {
+      "id": "base_rate",
+      "role": "baseline"
+     },
+     {
+      "id": "volatility_only",
+      "role": "baseline"
+     }
+    ],
+    "values": {
+     "base_rate": [
+      0.1433,
+      0.1978,
+      0.2861,
+      0.1657,
+      0.1585,
+      0.3214,
+      0.0654,
+      0.1681,
+      0.1096,
+      0.2757
+     ],
+     "volatility_only": [
+      0.2065,
+      0.2277,
+      0.2316,
+      0.1146,
+      0.2365,
+      0.541,
+      0.0616,
+      0.1751,
+      0.1072,
+      0.2189
+     ]
+    }
+   },
+   "outcome": null,
+   "limitations": [
+    "Daily adjusted-price proxy, not intraday realized variance or intraday maximum drawdown.",
+    "Nine retrospectively selected legacy sector funds do not cover every modern sector.",
+    "Risk benchmarks only; no established forecasting edge or trading policy.",
+    "The five-observation holding window has four NYSE session-index intervals under this contract.",
+    "Issue time is when the lab froze the forecast. Hub independently determines whether receipt was timely."
+   ],
+   "grades": [],
+   "due": "2027-01-06"
+  },
+  {
+   "forecastId": "unpricedz/2026-12-28/risk-v1-variance-5s-open-close",
+   "lab": "risk-lab",
+   "status": "live",
+   "problems": null,
+   "taskId": "risk-v1-variance-5s-open-close",
+   "forecastType": "variance",
+   "decisionSession": "2026-12-28",
+   "entrySession": "2026-12-29",
+   "exitSession": "2027-01-05",
+   "issuedAt": "2026-12-29T03:49:39.059878+00:00",
+   "receivedAt": "2026-12-29T05:06:16-05:00",
+   "entryOpen": "2026-12-29T09:30:00-05:00",
+   "sha256": "733be57510c1e0f7541c9f044d64a274bdd2c38d5d6a1747d5bf05c3fee8a4f7",
+   "assets": 10,
+   "labName": "Unpriced Risk Lab",
+   "leadMinutes": 263,
+   "kind": "swing",
+   "content": {
+    "assets": [
+     "SPY",
+     "XLB",
+     "XLE",
+     "XLF",
+     "XLI",
+     "XLK",
+     "XLP",
+     "XLU",
+     "XLV",
+     "XLY"
+    ],
+    "models": [
+     {
+      "id": "ewma",
+      "role": "baseline"
+     },
+     {
+      "id": "har_daily",
+      "role": "baseline"
+     },
+     {
+      "id": "garch11",
+      "role": "baseline"
+     }
+    ],
+    "values": {
+     "ewma": [
+      1.378,
+      1.33,
+      1.571,
+      1.106,
+      1.413,
+      2.505,
+      0.923,
+      0.946,
+      1.031,
+      1.283
+     ],
+     "har_daily": [
+      1.116,
+      1.249,
+      1.508,
+      0.959,
+      1.202,
+      2.185,
+      0.953,
+      0.894,
+      0.93,
+      1.041
+     ],
+     "garch11": [
+      1.164,
+      1.117,
+      1.556,
+      1.001,
+      1.188,
+      2.167,
+      0.916,
+      1.009,
+      1.016,
+      1.246
+     ]
+    }
+   },
+   "outcome": null,
+   "limitations": [
+    "Daily adjusted-price proxy, not intraday realized variance or intraday maximum drawdown.",
+    "Nine retrospectively selected legacy sector funds do not cover every modern sector.",
+    "Risk benchmarks only; no established forecasting edge or trading policy.",
+    "The five-observation holding window has four NYSE session-index intervals under this contract.",
+    "Issue time is when the lab froze the forecast. Hub independently determines whether receipt was timely."
+   ],
+   "grades": [],
+   "due": "2027-01-06"
+  },
   {
    "forecastId": "stock-lab/2026-12-28/stock-rank-5d-open-open",
    "lab": "stock-lab",

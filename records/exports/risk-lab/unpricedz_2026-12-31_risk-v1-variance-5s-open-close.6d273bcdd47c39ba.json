@@ -1,0 +1,135 @@
+{
+  "schema": "unpriced-export/1",
+  "lab": {
+    "id": "unpricedz",
+    "name": "UNPRICED Risk Lab",
+    "repo": "PrototypeVersions/UnpricedZ",
+    "experiment": "risk-1.0.0",
+    "codeCommit": "487f08ed553e21ba2f7bfbe9307e95dbda442ba9"
+  },
+  "forecastId": "unpricedz/2026-12-31/risk-v1-variance-5s-open-close",
+  "decisionSession": "2026-12-31",
+  "informationCutoff": "2026-12-31T21:00:00+00:00",
+  "issuedAt": "2027-01-01T05:39:03.559421+00:00",
+  "entry": {
+    "session": "2027-01-04",
+    "price": "open"
+  },
+  "exit": {
+    "session": "2027-01-08",
+    "price": "close"
+  },
+  "task": {
+    "id": "risk-v1-variance-5s-open-close",
+    "description": "mean of squared log first open-to-close leg and four subsequent close-to-close legs",
+    "target": {
+      "quantity": "realized-variance",
+      "entryPrice": "open",
+      "exitPrice": "close",
+      "horizonSessions": 4,
+      "relativeTo": "none"
+    },
+    "forecastType": "variance",
+    "event": null
+  },
+  "universe": {
+    "definition": "SPY plus legacy US sector ETFs XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV and XLY",
+    "size": 10
+  },
+  "models": [
+    {
+      "id": "ewma",
+      "role": "baseline",
+      "artifactSha256": null,
+      "trainedThrough": null,
+      "specificationSha256": "3e3cd3ae6f0ccdecfa7c6212a6b4980905e2b51f77d25ceb01ebd77837c3d504"
+    },
+    {
+      "id": "har_daily",
+      "role": "baseline",
+      "artifactSha256": "e8d2e601bc5caf88eaaca4d891689dcc657109c39b176d6cdd830a6666371465",
+      "trainedThrough": "2026-12-02",
+      "specificationSha256": "3e3cd3ae6f0ccdecfa7c6212a6b4980905e2b51f77d25ceb01ebd77837c3d504"
+    },
+    {
+      "id": "garch11",
+      "role": "baseline",
+      "artifactSha256": "e8d2e601bc5caf88eaaca4d891689dcc657109c39b176d6cdd830a6666371465",
+      "trainedThrough": "2026-12-02",
+      "specificationSha256": "3e3cd3ae6f0ccdecfa7c6212a6b4980905e2b51f77d25ceb01ebd77837c3d504"
+    }
+  ],
+  "forecasts": {
+    "assets": [
+      "SPY",
+      "XLB",
+      "XLE",
+      "XLF",
+      "XLI",
+      "XLK",
+      "XLP",
+      "XLU",
+      "XLV",
+      "XLY"
+    ],
+    "values": {
+      "ewma": [
+        0.0001669703560804178,
+        0.0001658002131472856,
+        0.00021612435969236226,
+        0.0001119310980604977,
+        0.0001812841544767758,
+        0.0005365154791334566,
+        7.982264977989369e-05,
+        8.880434681697787e-05,
+        9.197297592499084e-05,
+        0.00014202861592849144
+      ],
+      "har_daily": [
+        0.00013162620718745952,
+        0.0001585320348553486,
+        0.00020922120295413299,
+        0.00010373903396858216,
+        0.0001723772733258296,
+        0.00039985364285089413,
+        8.690739730299226e-05,
+        9.027489582089657e-05,
+        9.89027112372541e-05,
+        0.00011025473907490587
+      ],
+      "garch11": [
+        0.00011175496731025356,
+        0.00012428426904118338,
+        0.00021884321273360602,
+        9.646083490443599e-05,
+        0.00012913703134625614,
+        0.0003734211596251189,
+        7.957667410625187e-05,
+        0.00010257444007090978,
+        9.178150012897844e-05,
+        0.00013487381117460015
+      ]
+    }
+  },
+  "abstained": [],
+  "modelAbstentions": [],
+  "provenance": {
+    "snapshotPath": "risk_records/risk-1.0.0/forecasts/2026-12-31.json",
+    "snapshotSha256": "d76a976d185e04bdc62f90540a2647e515f099269debd814fec9aca0672ffc06",
+    "inputFingerprint": {
+      "prices": "d4c7fb32af9fe04022aae055657d277d8dd0a80a333bba3c6f22a7eb44e8ac49",
+      "algorithm": "81814c6d500f450d7bdb70247ceccc57b3b31cc5dfbb6c9071cb024e161dda94"
+    }
+  },
+  "limitations": [
+    "Daily adjusted-price proxy, not intraday realized variance or intraday maximum drawdown.",
+    "Nine retrospectively selected legacy sector funds do not cover every modern sector.",
+    "Risk benchmarks only; no established forecasting edge or trading policy.",
+    "The five-observation holding window has four NYSE session-index intervals under this contract.",
+    "Issue time is when the lab froze the forecast. Hub independently determines whether receipt was timely."
+  ],
+  "entryOpen": "2027-01-04T14:30:00+00:00",
+  "exitClose": "2027-01-08T21:00:00+00:00",
+  "holdingWindowObservations": 5,
+  "contractRevision": "5bdee50d25f57dac6b85630523f9cdfeb0a5352d"
+}
